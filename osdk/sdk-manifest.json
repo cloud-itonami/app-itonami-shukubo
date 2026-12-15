@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shukubo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiShukubo",
+  "ontologySha256": "95e6b9c8c2087c9a377a8a38f8d741a4cc4ea160bc45cef6da9d3f340f1c0d10",
+  "ontologyMetadataSha256": "90724238b2270e41bf96d6c17cb9c9d1d9ddb81ae47ad836cf23ebe0baef73d5",
+  "sdkTreeSha256": "2ca5d3f9b2247965218fc2f7405ffec36232dba6bd34f5172331090c8d0fb006",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "792a235c35be3b0a02d218edae368617d11dd1a4c41b9df6df72bf02040b5e71"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "01809c9a32d06eb377283de639d025c34c94181cf43473f521b586267ab87cc8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "73dafdbcd5df87332d0c49831667e6945edcab052888beddf73ad448cd9a32bd"
+    },
+    {
+      "path": "sdk/ontology/actions/activateShukuboFacility.ts",
+      "sha256": "c8f86226209cfe2f44f97aa1668027c37a6844044592745fa2364460470ff164"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmHospitalityArrangement.ts",
+      "sha256": "82957445437d183cf1993fdb43bffa3872a86bdd674ed7a9104321f03b809dde"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "cac2815e1e0e2f5f661b7d8115c225d5f681286d9a1e9d02be5501afccd863b0"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileSelfBookHandoff.ts",
+      "sha256": "59d4bc04bb154018b0ba255a44c7edb0dd65902881c023eacf8f66f9629b179f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPilgrimStay.ts",
+      "sha256": "8cc1c80df39e48990cf471b33c7ea6012239db3598bcd83fb53b1cb95613f0c2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "48901ec82d09da3606800c04e148649790a8220c8143d67a03ec729d142c6519"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "877929b34be2907b18ffef49524f5a7dc3953679e92b0440ceb4b8930c165dfc"
+    },
+    {
+      "path": "sdk/ontology/objects/HospitalityArrangement.ts",
+      "sha256": "6cff3278f9a959d8c4a23f58c2c5ba23ecb6e17fa97acabaddd3652d4d1be320"
+    },
+    {
+      "path": "sdk/ontology/objects/PilgrimLodgingStay.ts",
+      "sha256": "fb5c9cf69abf76787df438b406134ed087f8898109e110e149d9c5c82aedde76"
+    },
+    {
+      "path": "sdk/ontology/objects/SelfBookHandoff.ts",
+      "sha256": "f4d632730223a15df218e83d9bdd247a8949fb29a12f940d2746647d63a86016"
+    },
+    {
+      "path": "sdk/ontology/objects/ShukuboFacility.ts",
+      "sha256": "cb6a35d1514674f98fafa711a727940f5725eaa2816984171bae0be8f733bbbe"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPostRecord.ts",
+      "sha256": "695eaf030c57f522e64a1b05ac859179d336bdc818914c4c5a750bdb3e05f462"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
