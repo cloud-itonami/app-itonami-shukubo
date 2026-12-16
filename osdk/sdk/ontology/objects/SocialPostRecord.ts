@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShukuboFacility } from './ShukuboFacility.js';
+import type { HospitalityArrangement } from './HospitalityArrangement.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,32 @@ import type {
 
 export namespace SocialPostRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementScore'
+    | 'entityId'
     | 'executionMode'
-    | 'facilityId'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'postActive'
     | 'postContent'
-    | 'postId'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly facility: $SingleLinkAccessor<ShukuboFacility>;
+    readonly publishingFacility: $SingleLinkAccessor<ShukuboFacility>;
+    readonly referencedArrangement: $SingleLinkAccessor<HospitalityArrangement>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +59,9 @@ export namespace SocialPostRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EngagementScore'
+     *   display name: 'EntityId'
      */
-    readonly engagementScore: $PropType['double'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,21 +71,21 @@ export namespace SocialPostRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityId'
-     */
-    readonly facilityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostActive'
+     */
+    readonly postActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,15 @@ export namespace SocialPostRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
-     */
-    readonly postId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +137,16 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SocialPostRecord';
-  primaryKeyApiName: 'postId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SocialPostRecord.ObjectSet;
     props: SocialPostRecord.Props;
     linksType: SocialPostRecord.Links;
     strictProps: SocialPostRecord.StrictProps;
-    requiredProps: 'postId';
+    requiredProps: 'entityId';
     apiName: 'SocialPostRecord';
-    description: 'A social media post record managed through the shukubo social state machine, tracking publication lifecycle.';
+    description: 'A governed social media post record associated with a shukubo facility or hospitality event.';
     displayName: 'Social Post Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +155,25 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      facility: $ObjectMetadata.Link<ShukuboFacility, false>;
+      publishingFacility: $ObjectMetadata.Link<ShukuboFacility, false>;
+      referencedArrangement: $ObjectMetadata.Link<HospitalityArrangement, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +189,9 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngagementScore'
+       *   display name: 'EntityId'
        */
-      engagementScore: $PropertyDef<'double', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +201,21 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityId'
-       */
-      facilityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostActive'
+       */
+      postActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +225,15 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
-       */
-      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +249,7 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.SocialPostRecord';
     status: 'ACTIVE';
-    titleProperty: 'postId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +259,7 @@ export const SocialPostRecord = {
   type: 'object',
   apiName: 'SocialPostRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SocialPostRecord',

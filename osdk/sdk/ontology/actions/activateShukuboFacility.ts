@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateShukuboFacility {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activeStatus: {
+      displayName: 'ActiveStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacity: {
+      displayName: 'Capacity';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,14 +41,14 @@ export namespace activateShukuboFacility {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    facilityId: {
-      displayName: 'FacilityId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,23 +65,23 @@ export namespace activateShukuboFacility {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    lastInspectionDate: {
-      displayName: 'LastInspectionDate';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    totalCapacity: {
-      displayName: 'TotalCapacity';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace activateShukuboFacility {
   };
 
   /**
-   * Sets a shukubo facility to active operational status after passing inspection, enabling stay registration.
+   * Activates a registered shukubo facility for pilgrim lodging operations.
    */
   export interface Params {
+    readonly activeStatus: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacity: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityId: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly facilityName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastInspectionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly totalCapacity: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace activateShukuboFacility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a shukubo facility to active operational status after passing inspection, enabling stay registration.
+     * Activates a registered shukubo facility for pilgrim lodging operations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateShukuboFacility.Params,
@@ -124,28 +148,31 @@ export namespace activateShukuboFacility {
 }
 
 /**
- * Sets a shukubo facility to active operational status after passing inspection, enabling stay registration.
+ * Activates a registered shukubo facility for pilgrim lodging operations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} activeStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} capacity
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityId
  * @param {ActionParam.PrimitiveType<"string">} facilityName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectionDate]
- * @param {ActionParam.PrimitiveType<"integer">} totalCapacity
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateShukuboFacility extends ActionDefinition<activateShukuboFacility.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateShukuboFacility';
-    description: 'Sets a shukubo facility to active operational status after passing inspection, enabling stay registration.';
+    description: 'Activates a registered shukubo facility for pilgrim lodging operations.';
     displayName: 'Activate Shukubo Facility';
     modifiedEntities: {
       ShukuboFacility: {

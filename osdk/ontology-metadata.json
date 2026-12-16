@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-shukubo-facility": {
       "apiName": "activate-shukubo-facility",
-      "description": "Sets a shukubo facility to active operational status after passing inspection, enabling stay registration.",
+      "description": "Activates a registered shukubo facility for pilgrim lodging operations.",
       "displayName": "Activate Shukubo Facility",
       "operations": [
         {
@@ -11,6 +11,33 @@
         }
       ],
       "parameters": {
+        "activeStatus": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Capacity",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -55,15 +91,6 @@
               }
             }
           }
-        },
-        "facilityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FacilityId",
-          "required": true,
-          "typeClasses": []
         },
         "facilityName": {
           "dataType": {
@@ -109,31 +136,31 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lastInspectionDate": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastInspectionDate",
+          "displayName": "RegisteredAt",
           "required": false,
           "typeClasses": []
         },
-        "totalCapacity": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalCapacity",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "confirm-hospitality-arrangement": {
       "apiName": "confirm-hospitality-arrangement",
-      "description": "Confirms a hospitality service arrangement for a pilgrim stay, validating capacity and scheduling constraints.",
+      "description": "Confirms a hospitality arrangement for a pilgrim stay.",
       "displayName": "Confirm Hospitality Arrangement",
       "operations": [
         {
@@ -169,22 +196,49 @@
         }
       ],
       "parameters": {
-        "arrangementId": {
+        "arrangementActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ArrangementActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "arrangementType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArrangementId",
+          "displayName": "ArrangementType",
           "required": true,
           "typeClasses": []
         },
-        "capacity": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Capacity",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "confirmedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConfirmedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "costYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CostYen",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -202,6 +256,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -267,39 +330,21 @@
             }
           }
         },
-        "isConfirmed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsConfirmed",
-          "required": true,
-          "typeClasses": []
-        },
-        "scheduledTime": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ScheduledTime",
-          "required": true,
-          "typeClasses": []
-        },
-        "serviceType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ServiceType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "stayId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StayId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +372,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Transitions a social post record through the state machine to published status via the kotoba social state machine.",
+      "description": "Publishes a governed social post record associated with a facility or arrangement.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -336,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,13 +408,13 @@
           "required": true,
           "typeClasses": []
         },
-        "engagementScore": {
+        "entityId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EngagementScore",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -389,15 +443,6 @@
               }
             }
           }
-        },
-        "facilityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FacilityId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -434,12 +479,21 @@
             }
           }
         },
-        "isPublished": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "PostActive",
           "required": true,
           "typeClasses": []
         },
@@ -452,15 +506,6 @@
           "required": true,
           "typeClasses": []
         },
-        "postId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PostId",
-          "required": true,
-          "typeClasses": []
-        },
         "publishedAt": {
           "dataType": {
             "type": "timestamp"
@@ -468,6 +513,15 @@
           "description": "",
           "displayName": "PublishedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +548,7 @@
     },
     "reconcile-self-book-handoff": {
       "apiName": "reconcile-self-book-handoff",
-      "description": "Reconciles an external self-booking handoff against internal stay records, enforcing the zero-commission invariant.",
+      "description": "Reconciles an external self-book handoff into the commons lodging record.",
       "displayName": "Reconcile Self-Book Handoff",
       "operations": [
         {
@@ -503,12 +557,12 @@
         }
       ],
       "parameters": {
-        "commissionRate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CommissionRate",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -527,6 +581,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -557,12 +620,12 @@
             }
           }
         },
-        "externalPlatform": {
+        "externalSource": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExternalPlatform",
+          "displayName": "ExternalSource",
           "required": true,
           "typeClasses": []
         },
@@ -601,31 +664,49 @@
             }
           }
         },
-        "handoffId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HandoffId",
-          "required": true,
-          "typeClasses": []
-        },
-        "handoffTimestamp": {
+        "handoffReceivedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "HandoffTimestamp",
+          "displayName": "HandoffReceivedAt",
           "required": true,
           "typeClasses": []
         },
-        "isReconciled": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reconciledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReconciledAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "reconciliationComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReconciled",
-          "required": true,
+          "displayName": "ReconciliationComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,7 +733,7 @@
     },
     "register-pilgrim-stay": {
       "apiName": "register-pilgrim-stay",
-      "description": "Registers a new pilgrim lodging stay record with check-in and check-out dates, assigning a room and marking occupancy.",
+      "description": "Registers a new pilgrim lodging stay against an active facility.",
       "displayName": "Register Pilgrim Stay",
       "operations": [
         {
@@ -661,30 +742,30 @@
         }
       ],
       "parameters": {
-        "arrangementId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArrangementId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "checkInDate": {
+        "checkInTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CheckInDate",
+          "displayName": "CheckInTime",
           "required": true,
           "typeClasses": []
         },
-        "checkOutDate": {
+        "checkOutTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CheckOutDate",
+          "displayName": "CheckOutTime",
           "required": true,
           "typeClasses": []
         },
@@ -703,6 +784,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -732,15 +822,6 @@
               }
             }
           }
-        },
-        "facilityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FacilityId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -777,49 +858,49 @@
             }
           }
         },
-        "handoffId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HandoffId",
-          "required": false,
-          "typeClasses": []
-        },
-        "isOccupied": {
+        "lodgingActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOccupied",
+          "displayName": "LodgingActive",
           "required": false,
           "typeClasses": []
         },
-        "pilgrimName": {
+        "nightsBooked": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "PilgrimName",
-          "required": true,
-          "typeClasses": []
-        },
-        "roomNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RoomNumber",
+          "displayName": "NightsBooked",
           "required": false,
           "typeClasses": []
         },
-        "stayId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StayId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pilgrimAlias": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PilgrimAlias",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -847,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shukubo under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HospitalityArrangement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,20 +1039,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "stay",
+          "apiName": "linkedStay",
           "cardinality": "ONE",
-          "displayName": "stay",
-          "foreignKeyPropertyApiName": "stayId",
+          "displayName": "linkedStay",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.PilgrimLodgingStay.stay-has-arrangement.HospitalityArrangement",
           "objectTypeApiName": "PilgrimLodgingStay",
           "status": "ACTIVE"
         },
         {
-          "apiName": "stay",
+          "apiName": "referencingPosts",
           "cardinality": "MANY",
-          "displayName": "stay",
-          "linkTypeRid": "ri.HospitalityArrangement.arrangement-belongs-to-stay.PilgrimLodgingStay",
-          "objectTypeApiName": "PilgrimLodgingStay",
+          "displayName": "referencingPosts",
+          "linkTypeRid": "ri.HospitalityArrangement.arrangement-referenced-by-post.SocialPostRecord",
+          "objectTypeApiName": "SocialPostRecord",
           "status": "ACTIVE"
         }
       ],
@@ -987,7 +1060,7 @@
         "aliases": [],
         "apiName": "HospitalityArrangement",
         "datasources": [],
-        "description": "A hospitality service arrangement such as meal service, sutra chanting session, or guided temple visit linked to a stay.",
+        "description": "A confirmed hospitality arrangement linking a pilgrim stay to facility resources and services.",
         "displayName": "Hospitality Arrangement",
         "icon": {
           "color": "#2D72D2",
@@ -995,26 +1068,62 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "arrangementId",
+        "primaryKey": "entityId",
         "properties": {
-          "arrangementId": {
+          "arrangementActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ArrangementId",
-            "rid": "ri.HospitalityArrangement.arrangementId",
+            "displayName": "ArrangementActive",
+            "rid": "ri.HospitalityArrangement.arrangementActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capacity": {
+          "arrangementType": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Capacity",
-            "rid": "ri.HospitalityArrangement.capacity",
+            "displayName": "ArrangementType",
+            "rid": "ri.HospitalityArrangement.arrangementType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HospitalityArrangement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confirmedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ConfirmedAt",
+            "rid": "ri.HospitalityArrangement.confirmedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "costYen": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CostYen",
+            "rid": "ri.HospitalityArrangement.costYen",
             "status": {
               "type": "active"
             },
@@ -1045,6 +1154,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HospitalityArrangement.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1069,48 +1190,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConfirmed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsConfirmed",
-            "rid": "ri.HospitalityArrangement.isConfirmed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scheduledTime": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ScheduledTime",
-            "rid": "ri.HospitalityArrangement.scheduledTime",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "serviceType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceType",
-            "rid": "ri.HospitalityArrangement.serviceType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HospitalityArrangement.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stayId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StayId",
-            "rid": "ri.HospitalityArrangement.stayId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HospitalityArrangement.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1144,14 +1241,14 @@
         },
         "rid": "ri.HospitalityArrangement",
         "status": "ACTIVE",
-        "titleProperty": "arrangementId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PilgrimLodgingStay": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1159,6 +1256,15 @@
         }
       },
       "linkTypes": [
+        {
+          "apiName": "hostingFacility",
+          "cardinality": "ONE",
+          "displayName": "hostingFacility",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShukuboFacility.facility-hosts-stay.PilgrimLodgingStay",
+          "objectTypeApiName": "ShukuboFacility",
+          "status": "ACTIVE"
+        },
         {
           "apiName": "arrangements",
           "cardinality": "MANY",
@@ -1168,30 +1274,12 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "facility",
+          "apiName": "sourceHandoff",
           "cardinality": "ONE",
-          "displayName": "facility",
-          "foreignKeyPropertyApiName": "facilityId",
-          "linkTypeRid": "ri.ShukuboFacility.facility-hosts-stay.PilgrimLodgingStay",
-          "objectTypeApiName": "ShukuboFacility",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "handoff",
-          "cardinality": "ONE",
-          "displayName": "handoff",
-          "foreignKeyPropertyApiName": "handoffId",
+          "displayName": "sourceHandoff",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SelfBookHandoff.handoff-resolves-to-stay.PilgrimLodgingStay",
           "objectTypeApiName": "SelfBookHandoff",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "arrangements",
-          "cardinality": "ONE",
-          "displayName": "arrangements",
-          "foreignKeyPropertyApiName": "arrangementId",
-          "linkTypeRid": "ri.HospitalityArrangement.arrangement-belongs-to-stay.PilgrimLodgingStay",
-          "objectTypeApiName": "HospitalityArrangement",
           "status": "ACTIVE"
         }
       ],
@@ -1199,7 +1287,7 @@
         "aliases": [],
         "apiName": "PilgrimLodgingStay",
         "datasources": [],
-        "description": "A booked stay record for a pilgrim at a shukubo facility, tracking occupancy, dates, and hospitality arrangements.",
+        "description": "A record of a pilgrim's stay at a shukubo facility, tracking occupancy and hospitality delivery.",
         "displayName": "Pilgrim Lodging Stay",
         "icon": {
           "color": "#2D72D2",
@@ -1207,38 +1295,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "stayId",
+        "primaryKey": "entityId",
         "properties": {
-          "arrangementId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArrangementId",
-            "rid": "ri.PilgrimLodgingStay.arrangementId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PilgrimLodgingStay.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkInDate": {
+          "checkInTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CheckInDate",
-            "rid": "ri.PilgrimLodgingStay.checkInDate",
+            "displayName": "CheckInTime",
+            "rid": "ri.PilgrimLodgingStay.checkInTime",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkOutDate": {
+          "checkOutTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CheckOutDate",
-            "rid": "ri.PilgrimLodgingStay.checkOutDate",
+            "displayName": "CheckOutTime",
+            "rid": "ri.PilgrimLodgingStay.checkOutTime",
             "status": {
               "type": "active"
             },
@@ -1269,24 +1357,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.PilgrimLodgingStay.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.PilgrimLodgingStay.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "facilityId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FacilityId",
-            "rid": "ri.PilgrimLodgingStay.facilityId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.PilgrimLodgingStay.executionMode",
             "status": {
               "type": "active"
             },
@@ -1305,60 +1393,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HandoffId",
-            "rid": "ri.PilgrimLodgingStay.handoffId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isOccupied": {
+          "lodgingActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOccupied",
-            "rid": "ri.PilgrimLodgingStay.isOccupied",
+            "displayName": "LodgingActive",
+            "rid": "ri.PilgrimLodgingStay.lodgingActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pilgrimName": {
+          "nightsBooked": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "PilgrimName",
-            "rid": "ri.PilgrimLodgingStay.pilgrimName",
+            "displayName": "NightsBooked",
+            "rid": "ri.PilgrimLodgingStay.nightsBooked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roomNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoomNumber",
-            "rid": "ri.PilgrimLodgingStay.roomNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PilgrimLodgingStay.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stayId": {
+          "pilgrimAlias": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StayId",
-            "rid": "ri.PilgrimLodgingStay.stayId",
+            "displayName": "PilgrimAlias",
+            "rid": "ri.PilgrimLodgingStay.pilgrimAlias",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PilgrimLodgingStay.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1392,14 +1480,14 @@
         },
         "rid": "ri.PilgrimLodgingStay",
         "status": "ACTIVE",
-        "titleProperty": "stayId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SelfBookHandoff": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1420,7 +1508,7 @@
         "aliases": [],
         "apiName": "SelfBookHandoff",
         "datasources": [],
-        "description": "An external self-booking handoff record where a pilgrim independently books through an external platform and hands off to the shukubo system.",
+        "description": "An external booking handoff record coordinating third-party reservations into the shukubo commons without commission.",
         "displayName": "Self-Book Handoff",
         "icon": {
           "color": "#2D72D2",
@@ -1428,14 +1516,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "handoffId",
+        "primaryKey": "entityId",
         "properties": {
-          "commissionRate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CommissionRate",
-            "rid": "ri.SelfBookHandoff.commissionRate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SelfBookHandoff.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1466,6 +1554,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SelfBookHandoff.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1478,12 +1578,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "externalPlatform": {
+          "externalSource": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExternalPlatform",
-            "rid": "ri.SelfBookHandoff.externalPlatform",
+            "displayName": "ExternalSource",
+            "rid": "ri.SelfBookHandoff.externalSource",
             "status": {
               "type": "active"
             },
@@ -1502,36 +1602,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HandoffId",
-            "rid": "ri.SelfBookHandoff.handoffId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "handoffTimestamp": {
+          "handoffReceivedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "HandoffTimestamp",
-            "rid": "ri.SelfBookHandoff.handoffTimestamp",
+            "displayName": "HandoffReceivedAt",
+            "rid": "ri.SelfBookHandoff.handoffReceivedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReconciled": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SelfBookHandoff.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reconciledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReconciledAt",
+            "rid": "ri.SelfBookHandoff.reconciledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reconciliationComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReconciled",
-            "rid": "ri.SelfBookHandoff.isReconciled",
+            "displayName": "ReconciliationComplete",
+            "rid": "ri.SelfBookHandoff.reconciliationComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SelfBookHandoff.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1565,14 +1689,14 @@
         },
         "rid": "ri.SelfBookHandoff",
         "status": "ACTIVE",
-        "titleProperty": "handoffId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShukuboFacility": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1595,13 +1719,31 @@
           "linkTypeRid": "ri.ShukuboFacility.facility-publishes-post.SocialPostRecord",
           "objectTypeApiName": "SocialPostRecord",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shukubo-pilgrim-lodging-to-repository-anchor.ShukuboFacility",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shukubo-pilgrim-lodging-to-canonical-parent.ShukuboFacility",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "ShukuboFacility",
         "datasources": [],
-        "description": "A physical shukubo (pilgrim-lodging) facility within the Itonami public-operations plane, with capacity and operational status.",
+        "description": "A registered temple lodging facility that offers pilgrim accommodation under the Itonami hospitality commons.",
         "displayName": "Shukubo Facility",
         "icon": {
           "color": "#2D72D2",
@@ -1609,8 +1751,44 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "facilityId",
+        "primaryKey": "entityId",
         "properties": {
+          "activeStatus": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveStatus",
+            "rid": "ri.ShukuboFacility.activeStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShukuboFacility.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Capacity",
+            "rid": "ri.ShukuboFacility.capacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1635,24 +1813,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ShukuboFacility.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.ShukuboFacility.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "facilityId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FacilityId",
-            "rid": "ri.ShukuboFacility.facilityId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.ShukuboFacility.executionMode",
             "status": {
               "type": "active"
             },
@@ -1683,36 +1861,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ShukuboFacility.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShukuboFacility.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspectionDate": {
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInspectionDate",
-            "rid": "ri.ShukuboFacility.lastInspectionDate",
+            "displayName": "RegisteredAt",
+            "rid": "ri.ShukuboFacility.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalCapacity": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalCapacity",
-            "rid": "ri.ShukuboFacility.totalCapacity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShukuboFacility.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1746,14 +1924,14 @@
         },
         "rid": "ri.ShukuboFacility",
         "status": "ACTIVE",
-        "titleProperty": "facilityId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SocialPostRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1762,12 +1940,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "facility",
+          "apiName": "publishingFacility",
           "cardinality": "ONE",
-          "displayName": "facility",
-          "foreignKeyPropertyApiName": "facilityId",
+          "displayName": "publishingFacility",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ShukuboFacility.facility-publishes-post.SocialPostRecord",
           "objectTypeApiName": "ShukuboFacility",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "referencedArrangement",
+          "cardinality": "ONE",
+          "displayName": "referencedArrangement",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HospitalityArrangement.arrangement-referenced-by-post.SocialPostRecord",
+          "objectTypeApiName": "HospitalityArrangement",
           "status": "ACTIVE"
         }
       ],
@@ -1775,7 +1962,7 @@
         "aliases": [],
         "apiName": "SocialPostRecord",
         "datasources": [],
-        "description": "A social media post record managed through the shukubo social state machine, tracking publication lifecycle.",
+        "description": "A governed social media post record associated with a shukubo facility or hospitality event.",
         "displayName": "Social Post Record",
         "icon": {
           "color": "#2D72D2",
@@ -1783,8 +1970,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "postId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPostRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1809,12 +2008,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engagementScore": {
+          "entityId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "EngagementScore",
-            "rid": "ri.SocialPostRecord.engagementScore",
+            "displayName": "EntityId",
+            "rid": "ri.SocialPostRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1833,18 +2032,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "facilityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FacilityId",
-            "rid": "ri.SocialPostRecord.facilityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1857,12 +2044,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPostRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.SocialPostRecord.isPublished",
+            "displayName": "PostActive",
+            "rid": "ri.SocialPostRecord.postActive",
             "status": {
               "type": "active"
             },
@@ -1881,24 +2080,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PostId",
-            "rid": "ri.SocialPostRecord.postId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "PublishedAt",
             "rid": "ri.SocialPostRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPostRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1932,57 +2131,179 @@
         },
         "rid": "ri.SocialPostRecord",
         "status": "ACTIVE",
-        "titleProperty": "postId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shukuboPilgrimLodgingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shukuboPilgrimLodgingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shukubo-pilgrim-lodging-to-repository-anchor.ShukuboFacility",
+          "objectTypeApiName": "ShukuboFacility",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shukuboPilgrimLodgingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shukuboPilgrimLodgingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shukubo-pilgrim-lodging-to-canonical-parent.ShukuboFacility",
+          "objectTypeApiName": "ShukuboFacility",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShukubo",
-    "description": "Governed ontology for the Itonami pilgrim-lodging commons, coordinating hospitality, internal stays, and external self-book handoffs without commission, surge pricing, or person scoring.",
+    "description": "Governed ontology for on-demand pilgrim lodging coordination, hospitality arrangements, self-book handoffs, and social presence within the Itonami public-operations plane.",
     "displayName": "Shukubo Pilgrim-Lodging Commons",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shukubo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

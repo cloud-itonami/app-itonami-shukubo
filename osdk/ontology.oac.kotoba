@@ -6,103 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-shukubo")
   (:iri-base "https://itonami.cloud/ns/shukubo-pilgrim-lodging#")
-
-  (class :shukubo-pilgrim-lodging/PilgrimLodgingStay
-    (:extends [:kotoba/Resource])
-    (:implements [:shukubo-pilgrim-lodging/DomainGovernedArtifact])
-    (:primary-key :shukubo-pilgrim-lodging/stayId)
-    (:required [:shukubo-pilgrim-lodging/stayId :shukubo-pilgrim-lodging/pilgrimName :shukubo-pilgrim-lodging/checkInDate :shukubo-pilgrim-lodging/checkOutDate :shukubo-pilgrim-lodging/roomNumber :shukubo-pilgrim-lodging/isOccupied :shukubo-pilgrim-lodging/facilityId :shukubo-pilgrim-lodging/handoffId :shukubo-pilgrim-lodging/arrangementId])
-    (:invariant "A stay must have a valid checkInDate before checkOutDate is set; isOccupied must be true between check-in and check-out.")
-    (:meaning "Governs the state transitions of a pilgrim lodging stay from registration through occupancy to check-out."))
-
-  (class :shukubo-pilgrim-lodging/HospitalityArrangement
-    (:extends [:kotoba/Resource])
-    (:implements [:shukubo-pilgrim-lodging/DomainGovernedArtifact])
-    (:primary-key :shukubo-pilgrim-lodging/arrangementId)
-    (:required [:shukubo-pilgrim-lodging/arrangementId :shukubo-pilgrim-lodging/serviceType :shukubo-pilgrim-lodging/scheduledTime :shukubo-pilgrim-lodging/isConfirmed :shukubo-pilgrim-lodging/capacity :shukubo-pilgrim-lodging/stayId])
-    (:invariant "The number of confirmed arrangements for a stay must not exceed the arrangement's capacity field.")
-    (:meaning "Enforces capacity constraints on hospitality arrangements linked to a pilgrim stay."))
-
-  (class :shukubo-pilgrim-lodging/SelfBookHandoff
-    (:extends [:kotoba/Resource])
-    (:implements [:shukubo-pilgrim-lodging/DomainGovernedArtifact])
-    (:primary-key :shukubo-pilgrim-lodging/handoffId)
-    (:required [:shukubo-pilgrim-lodging/handoffId :shukubo-pilgrim-lodging/externalPlatform :shukubo-pilgrim-lodging/handoffTimestamp :shukubo-pilgrim-lodging/isReconciled :shukubo-pilgrim-lodging/commissionRate])
-    (:invariant "commissionRate must always be 0.0; isReconciled can only transition from false to true, never back.")
-    (:meaning "Manages the reconciliation lifecycle of external self-book handoffs into internal stay records."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :shukubo-pilgrim-lodging/ShukuboFacility
     (:extends [:kotoba/Resource])
-    (:implements [:shukubo-pilgrim-lodging/DomainGovernedArtifact])
-    (:primary-key :shukubo-pilgrim-lodging/facilityId)
-    (:required [:shukubo-pilgrim-lodging/facilityId :shukubo-pilgrim-lodging/facilityName :shukubo-pilgrim-lodging/totalCapacity :shukubo-pilgrim-lodging/isActive :shukubo-pilgrim-lodging/lastInspectionDate])
-    (:invariant "isActive must be false before any new stay can be registered against the facility; lastInspectionDate must precede activation.")
-    (:meaning "Tracks the operational state of a shukubo facility including activation, inspection, and deactivation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shukubo-pilgrim-lodging/entityId)
+    (:required [:shukubo-pilgrim-lodging/entityId :shukubo-pilgrim-lodging/facilityName :shukubo-pilgrim-lodging/capacity :shukubo-pilgrim-lodging/activeStatus :shukubo-pilgrim-lodging/registeredAt])
+    (:invariant "No commission, surge pricing, or person scoring is permitted at any admission gate.")
+    (:meaning "governor"))
+
+  (class :shukubo-pilgrim-lodging/PilgrimLodgingStay
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shukubo-pilgrim-lodging/entityId)
+    (:required [:shukubo-pilgrim-lodging/entityId :shukubo-pilgrim-lodging/pilgrimAlias :shukubo-pilgrim-lodging/checkInTime :shukubo-pilgrim-lodging/checkOutTime :shukubo-pilgrim-lodging/nightsBooked :shukubo-pilgrim-lodging/lodgingActive])
+    (:invariant "A PilgrimLodgingStay must transition through registered -> active -> completed in strict order.")
+    (:meaning "state-machine"))
+
+  (class :shukubo-pilgrim-lodging/HospitalityArrangement
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shukubo-pilgrim-lodging/entityId)
+    (:required [:shukubo-pilgrim-lodging/entityId :shukubo-pilgrim-lodging/arrangementType :shukubo-pilgrim-lodging/confirmedAt :shukubo-pilgrim-lodging/costYen :shukubo-pilgrim-lodging/arrangementActive])
+    (:invariant "A SelfBookHandoff cannot be marked reconciledComplete unless reconciliationComplete is false and handoffReceivedAt is set.")
+    (:meaning "validator"))
+
+  (class :shukubo-pilgrim-lodging/SelfBookHandoff
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shukubo-pilgrim-lodging/entityId)
+    (:required [:shukubo-pilgrim-lodging/entityId :shukubo-pilgrim-lodging/externalSource :shukubo-pilgrim-lodging/handoffReceivedAt :shukubo-pilgrim-lodging/reconciledAt :shukubo-pilgrim-lodging/reconciliationComplete])
+    (:invariant "SocialPostRecord egressPermitted must be false unless ADR-2608130100 green-cross posture is verified.")
+    (:meaning "policy"))
 
   (class :shukubo-pilgrim-lodging/SocialPostRecord
     (:extends [:kotoba/Resource])
-    (:implements [:shukubo-pilgrim-lodging/DomainGovernedArtifact])
-    (:primary-key :shukubo-pilgrim-lodging/postId)
-    (:required [:shukubo-pilgrim-lodging/postId :shukubo-pilgrim-lodging/postContent :shukubo-pilgrim-lodging/publishedAt :shukubo-pilgrim-lodging/isPublished :shukubo-pilgrim-lodging/engagementScore :shukubo-pilgrim-lodging/facilityId])
-    (:invariant "isPublished can only transition from false to true; publishedAt must be set at the moment of transition.")
-    (:meaning "Governs the publication lifecycle of social posts through the kotoba social state machine defined in src/shukubo/cells/social_post/state_mac"))
-
-  (relation :shukubo-pilgrim-lodging/stayHasArrangement
-    (:from :shukubo-pilgrim-lodging/PilgrimLodgingStay)
-    (:to :shukubo-pilgrim-lodging/HospitalityArrangement)
-    (:foreign-key :shukubo-pilgrim-lodging/stayId))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shukubo-pilgrim-lodging/entityId)
+    (:required [:shukubo-pilgrim-lodging/entityId :shukubo-pilgrim-lodging/postContent :shukubo-pilgrim-lodging/publishedAt :shukubo-pilgrim-lodging/postActive])
+    (:invariant "The sum of active PilgrimLodgingStay nightsBooked linked to a ShukuboFacility must not exceed facility capacity.")
+    (:meaning "invariant"))
 
   (relation :shukubo-pilgrim-lodging/facilityHostsStay
     (:from :shukubo-pilgrim-lodging/ShukuboFacility)
     (:to :shukubo-pilgrim-lodging/PilgrimLodgingStay)
-    (:foreign-key :shukubo-pilgrim-lodging/facilityId))
+    (:foreign-key :shukubo-pilgrim-lodging/entityId))
+
+  (relation :shukubo-pilgrim-lodging/stayHasArrangement
+    (:from :shukubo-pilgrim-lodging/PilgrimLodgingStay)
+    (:to :shukubo-pilgrim-lodging/HospitalityArrangement)
+    (:foreign-key :shukubo-pilgrim-lodging/entityId))
 
   (relation :shukubo-pilgrim-lodging/handoffResolvesToStay
     (:from :shukubo-pilgrim-lodging/SelfBookHandoff)
     (:to :shukubo-pilgrim-lodging/PilgrimLodgingStay)
-    (:foreign-key :shukubo-pilgrim-lodging/handoffId))
+    (:foreign-key :shukubo-pilgrim-lodging/entityId))
 
   (relation :shukubo-pilgrim-lodging/facilityPublishesPost
     (:from :shukubo-pilgrim-lodging/ShukuboFacility)
     (:to :shukubo-pilgrim-lodging/SocialPostRecord)
-    (:foreign-key :shukubo-pilgrim-lodging/facilityId))
+    (:foreign-key :shukubo-pilgrim-lodging/entityId))
 
-  (relation :shukubo-pilgrim-lodging/arrangementBelongsToStay
+  (relation :shukubo-pilgrim-lodging/arrangementReferencedByPost
     (:from :shukubo-pilgrim-lodging/HospitalityArrangement)
-    (:to :shukubo-pilgrim-lodging/PilgrimLodgingStay)
-    (:foreign-key :shukubo-pilgrim-lodging/arrangementId))
+    (:to :shukubo-pilgrim-lodging/SocialPostRecord)
+    (:foreign-key :shukubo-pilgrim-lodging/entityId))
 
-  (action :shukubo-pilgrim-lodging/register-pilgrim-stay
-    (:target :shukubo-pilgrim-lodging/PilgrimLodgingStay)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Registers a new pilgrim lodging stay record with check-in and check-out dates, assigning a room and marking occupancy."))
+  (cross-relation :shukubo-pilgrim-lodging/shukuboPilgrimLodgingToRepositoryAnchor
+    (:from :shukubo-pilgrim-lodging/ShukuboFacility)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :shukubo-pilgrim-lodging/repositoryAnchorId))
 
-  (action :shukubo-pilgrim-lodging/confirm-hospitality-arrangement
-    (:target :shukubo-pilgrim-lodging/HospitalityArrangement)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Confirms a hospitality service arrangement for a pilgrim stay, validating capacity and scheduling constraints."))
-
-  (action :shukubo-pilgrim-lodging/reconcile-self-book-handoff
-    (:target :shukubo-pilgrim-lodging/SelfBookHandoff)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Reconciles an external self-booking handoff against internal stay records, enforcing the zero-commission invariant."))
+  (cross-relation :shukubo-pilgrim-lodging/shukuboPilgrimLodgingToCanonicalParent
+    (:from :shukubo-pilgrim-lodging/ShukuboFacility)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :shukubo-pilgrim-lodging/canonicalTargetId))
 
   (action :shukubo-pilgrim-lodging/activate-shukubo-facility
     (:target :shukubo-pilgrim-lodging/ShukuboFacility)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets a shukubo facility to active operational status after passing inspection, enabling stay registration."))
+    (:meaning "Activates a registered shukubo facility for pilgrim lodging operations."))
+
+  (action :shukubo-pilgrim-lodging/register-pilgrim-stay
+    (:target :shukubo-pilgrim-lodging/PilgrimLodgingStay)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new pilgrim lodging stay against an active facility."))
+
+  (action :shukubo-pilgrim-lodging/confirm-hospitality-arrangement
+    (:target :shukubo-pilgrim-lodging/HospitalityArrangement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a hospitality arrangement for a pilgrim stay."))
+
+  (action :shukubo-pilgrim-lodging/reconcile-self-book-handoff
+    (:target :shukubo-pilgrim-lodging/SelfBookHandoff)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reconciles an external self-book handoff into the commons lodging record."))
 
   (action :shukubo-pilgrim-lodging/publish-social-post
     (:target :shukubo-pilgrim-lodging/SocialPostRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions a social post record through the state machine to published status via the kotoba social state machine."))
+    (:meaning "Publishes a governed social post record associated with a facility or arrangement."))
 
 )

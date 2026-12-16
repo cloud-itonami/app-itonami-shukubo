@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HospitalityArrangement } from './HospitalityArrangement.js';
 import type { ShukuboFacility } from './ShukuboFacility.js';
+import type { HospitalityArrangement } from './HospitalityArrangement.js';
 import type { SelfBookHandoff } from './SelfBookHandoff.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,47 +19,47 @@ import type {
 
 export namespace PilgrimLodgingStay {
   export type PropertyKeys =
-    | 'arrangementId'
-    | 'checkInDate'
-    | 'checkOutDate'
+    | 'canonicalTargetId'
+    | 'checkInTime'
+    | 'checkOutTime'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'facilityId'
     | 'governanceStatus'
-    | 'handoffId'
-    | 'isOccupied'
-    | 'pilgrimName'
-    | 'roomNumber'
-    | 'stayId'
+    | 'lodgingActive'
+    | 'nightsBooked'
+    | 'ontologyVerificationState'
+    | 'pilgrimAlias'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly arrangements: $SingleLinkAccessor<HospitalityArrangement>;
-    readonly facility: $SingleLinkAccessor<ShukuboFacility>;
-    readonly handoff: $SingleLinkAccessor<SelfBookHandoff>;
+    readonly arrangements: HospitalityArrangement.ObjectSet;
+    readonly hostingFacility: $SingleLinkAccessor<ShukuboFacility>;
+    readonly sourceHandoff: $SingleLinkAccessor<SelfBookHandoff>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArrangementId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly arrangementId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckInDate'
+     *   display name: 'CheckInTime'
      */
-    readonly checkInDate: $PropType['timestamp'] | undefined;
+    readonly checkInTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckOutDate'
+     *   display name: 'CheckOutTime'
      */
-    readonly checkOutDate: $PropType['timestamp'] | undefined;
+    readonly checkOutTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +75,15 @@ export namespace PilgrimLodgingStay {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FacilityId'
+     *   display name: 'ExecutionMode'
      */
-    readonly facilityId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,33 +93,33 @@ export namespace PilgrimLodgingStay {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffId'
+     *   display name: 'LodgingActive'
      */
-    readonly handoffId: $PropType['string'] | undefined;
+    readonly lodgingActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOccupied'
+     *   display name: 'NightsBooked'
      */
-    readonly isOccupied: $PropType['boolean'] | undefined;
+    readonly nightsBooked: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PilgrimName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pilgrimName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoomNumber'
+     *   display name: 'PilgrimAlias'
      */
-    readonly roomNumber: $PropType['string'] | undefined;
+    readonly pilgrimAlias: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StayId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stayId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,16 +153,16 @@ export interface PilgrimLodgingStay extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PilgrimLodgingStay';
-  primaryKeyApiName: 'stayId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PilgrimLodgingStay.ObjectSet;
     props: PilgrimLodgingStay.Props;
     linksType: PilgrimLodgingStay.Links;
     strictProps: PilgrimLodgingStay.StrictProps;
-    requiredProps: 'stayId';
+    requiredProps: 'entityId';
     apiName: 'PilgrimLodgingStay';
-    description: 'A booked stay record for a pilgrim at a shukubo facility, tracking occupancy, dates, and hospitality arrangements.';
+    description: "A record of a pilgrim's stay at a shukubo facility, tracking occupancy and hospitality delivery.";
     displayName: 'Pilgrim Lodging Stay';
     icon: {
       type: 'blueprint';
@@ -171,38 +171,38 @@ export interface PilgrimLodgingStay extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      arrangements: $ObjectMetadata.Link<HospitalityArrangement, false>;
-      facility: $ObjectMetadata.Link<ShukuboFacility, false>;
-      handoff: $ObjectMetadata.Link<SelfBookHandoff, false>;
+      arrangements: $ObjectMetadata.Link<HospitalityArrangement, true>;
+      hostingFacility: $ObjectMetadata.Link<ShukuboFacility, false>;
+      sourceHandoff: $ObjectMetadata.Link<SelfBookHandoff, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stayId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArrangementId'
+       *   display name: 'CanonicalTargetId'
        */
-      arrangementId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckInDate'
+       *   display name: 'CheckInTime'
        */
-      checkInDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      checkInTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckOutDate'
+       *   display name: 'CheckOutTime'
        */
-      checkOutDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      checkOutTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +218,15 @@ export interface PilgrimLodgingStay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FacilityId'
+       *   display name: 'ExecutionMode'
        */
-      facilityId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,33 +236,33 @@ export interface PilgrimLodgingStay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffId'
+       *   display name: 'LodgingActive'
        */
-      handoffId: $PropertyDef<'string', 'nullable', 'single'>;
+      lodgingActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOccupied'
+       *   display name: 'NightsBooked'
        */
-      isOccupied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      nightsBooked: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PilgrimName'
+       *   display name: 'OntologyVerificationState'
        */
-      pilgrimName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoomNumber'
+       *   display name: 'PilgrimAlias'
        */
-      roomNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      pilgrimAlias: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StayId'
+       *   display name: 'RepositoryAnchorId'
        */
-      stayId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -278,7 +278,7 @@ export interface PilgrimLodgingStay extends $ObjectTypeDefinition {
     };
     rid: 'ri.PilgrimLodgingStay';
     status: 'ACTIVE';
-    titleProperty: 'stayId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -288,7 +288,7 @@ export const PilgrimLodgingStay = {
   type: 'object',
   apiName: 'PilgrimLodgingStay',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stayId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PilgrimLodgingStay',

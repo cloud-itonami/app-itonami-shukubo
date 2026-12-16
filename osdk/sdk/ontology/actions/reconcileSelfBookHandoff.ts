@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reconcileSelfBookHandoff {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    commissionRate: {
-      displayName: 'CommissionRate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,14 +29,20 @@ export namespace reconcileSelfBookHandoff {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    externalPlatform: {
-      displayName: 'ExternalPlatform';
+    externalSource: {
+      displayName: 'ExternalSource';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,23 +53,35 @@ export namespace reconcileSelfBookHandoff {
       nullable: false;
       type: 'string';
     };
-    handoffId: {
-      displayName: 'HandoffId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    handoffTimestamp: {
-      displayName: 'HandoffTimestamp';
+    handoffReceivedAt: {
+      displayName: 'HandoffReceivedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    isReconciled: {
-      displayName: 'IsReconciled';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reconciledAt: {
+      displayName: 'ReconciledAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    reconciliationComplete: {
+      displayName: 'ReconciliationComplete';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace reconcileSelfBookHandoff {
   };
 
   /**
-   * Reconciles an external self-booking handoff against internal stay records, enforcing the zero-commission invariant.
+   * Reconciles an external self-book handoff into the commons lodging record.
    */
   export interface Params {
-    readonly commissionRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly externalPlatform: ActionParam.PrimitiveType<'string'>;
+    readonly externalSource: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly handoffId: ActionParam.PrimitiveType<'string'>;
+    readonly handoffReceivedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly handoffTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isReconciled: ActionParam.PrimitiveType<'boolean'>;
+    readonly reconciledAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly reconciliationComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace reconcileSelfBookHandoff {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reconciles an external self-booking handoff against internal stay records, enforcing the zero-commission invariant.
+     * Reconciles an external self-book handoff into the commons lodging record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reconcileSelfBookHandoff.Params,
@@ -124,28 +148,31 @@ export namespace reconcileSelfBookHandoff {
 }
 
 /**
- * Reconciles an external self-booking handoff against internal stay records, enforcing the zero-commission invariant.
+ * Reconciles an external self-book handoff into the commons lodging record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [commissionRate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} externalPlatform
+ * @param {ActionParam.PrimitiveType<"string">} externalSource
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} handoffId
- * @param {ActionParam.PrimitiveType<"timestamp">} handoffTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} isReconciled
+ * @param {ActionParam.PrimitiveType<"timestamp">} handoffReceivedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reconciledAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [reconciliationComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reconcileSelfBookHandoff extends ActionDefinition<reconcileSelfBookHandoff.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reconcileSelfBookHandoff';
-    description: 'Reconciles an external self-booking handoff against internal stay records, enforcing the zero-commission invariant.';
+    description: 'Reconciles an external self-book handoff into the commons lodging record.';
     displayName: 'Reconcile Self-Book Handoff';
     modifiedEntities: {
       SelfBookHandoff: {

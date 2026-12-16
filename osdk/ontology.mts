@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,77 +34,144 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shukubo under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objShukuboFacility = defineObject({
+  apiName: "ShukuboFacility",
+  displayName: "Shukubo Facility",
+  pluralDisplayName: "Shukubo Facilitys",
+  description: "A registered temple lodging facility that offers pilgrim accommodation under the Itonami hospitality commons.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    facilityName: str(),
+    capacity: int(),
+    activeStatus: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objPilgrimLodgingStay = defineObject({
   apiName: "PilgrimLodgingStay",
   displayName: "Pilgrim Lodging Stay",
   pluralDisplayName: "Pilgrim Lodging Stays",
-  description: "A booked stay record for a pilgrim at a shukubo facility, tracking occupancy, dates, and hospitality arrangements.",
-  primaryKeyPropertyApiName: "stayId",
-  titlePropertyApiName: "stayId",
+  description: "A record of a pilgrim's stay at a shukubo facility, tracking occupancy and hospitality delivery.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    stayId: str(),
-    pilgrimName: str(),
-    checkInDate: ts(),
-    checkOutDate: ts(),
-    roomNumber: str(),
-    isOccupied: bool(),
-    facilityId: str(),
-    handoffId: str(),
-    arrangementId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    pilgrimAlias: str(),
+    checkInTime: ts(),
+    checkOutTime: ts(),
+    nightsBooked: int(),
+    lodgingActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -111,21 +181,23 @@ export const objHospitalityArrangement = defineObject({
   apiName: "HospitalityArrangement",
   displayName: "Hospitality Arrangement",
   pluralDisplayName: "Hospitality Arrangements",
-  description: "A hospitality service arrangement such as meal service, sutra chanting session, or guided temple visit linked to a stay.",
-  primaryKeyPropertyApiName: "arrangementId",
-  titlePropertyApiName: "arrangementId",
+  description: "A confirmed hospitality arrangement linking a pilgrim stay to facility resources and services.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    arrangementId: str(),
-    serviceType: str(),
-    scheduledTime: ts(),
-    isConfirmed: bool(),
-    capacity: int(),
-    stayId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    arrangementType: str(),
+    confirmedAt: ts(),
+    costYen: dbl(),
+    arrangementActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -135,43 +207,23 @@ export const objSelfBookHandoff = defineObject({
   apiName: "SelfBookHandoff",
   displayName: "Self-Book Handoff",
   pluralDisplayName: "Self-Book Handoffs",
-  description: "An external self-booking handoff record where a pilgrim independently books through an external platform and hands off to the shukubo system.",
-  primaryKeyPropertyApiName: "handoffId",
-  titlePropertyApiName: "handoffId",
+  description: "An external booking handoff record coordinating third-party reservations into the shukubo commons without commission.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    handoffId: str(),
-    externalPlatform: str(),
-    handoffTimestamp: ts(),
-    isReconciled: bool(),
-    commissionRate: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objShukuboFacility = defineObject({
-  apiName: "ShukuboFacility",
-  displayName: "Shukubo Facility",
-  pluralDisplayName: "Shukubo Facilitys",
-  description: "A physical shukubo (pilgrim-lodging) facility within the Itonami public-operations plane, with capacity and operational status.",
-  primaryKeyPropertyApiName: "facilityId",
-  titlePropertyApiName: "facilityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    facilityId: str(),
-    facilityName: str(),
-    totalCapacity: int(),
-    isActive: bool(),
-    lastInspectionDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    externalSource: str(),
+    handoffReceivedAt: ts(),
+    reconciledAt: ts(),
+    reconciliationComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,47 +233,25 @@ export const objSocialPostRecord = defineObject({
   apiName: "SocialPostRecord",
   displayName: "Social Post Record",
   pluralDisplayName: "Social Post Records",
-  description: "A social media post record managed through the shukubo social state machine, tracking publication lifecycle.",
-  primaryKeyPropertyApiName: "postId",
-  titlePropertyApiName: "postId",
+  description: "A governed social media post record associated with a shukubo facility or hospitality event.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    postId: str(),
+    entityId: str(),
     postContent: str(),
     publishedAt: ts(),
-    isPublished: bool(),
-    engagementScore: dbl(),
-    facilityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    postActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
-});
-
-export const linkStayHasArrangement = defineLink({
-  apiName: "stayHasArrangement",
-  one: {
-    object: objPilgrimLodgingStay,
-    metadata: {
-      apiName: "arrangements",
-      displayName: "arrangements",
-      pluralDisplayName: "arrangements",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHospitalityArrangement,
-    metadata: {
-      apiName: "stay",
-      displayName: "stay",
-      pluralDisplayName: "stay",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "stayId",
 });
 
 export const linkFacilityHostsStay = defineLink({
@@ -238,13 +268,36 @@ export const linkFacilityHostsStay = defineLink({
   toMany: {
     object: objPilgrimLodgingStay,
     metadata: {
-      apiName: "facility",
-      displayName: "facility",
-      pluralDisplayName: "facility",
+      apiName: "hostingFacility",
+      displayName: "hostingFacility",
+      pluralDisplayName: "hostingFacility",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "facilityId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkStayHasArrangement = defineLink({
+  apiName: "stayHasArrangement",
+  one: {
+    object: objPilgrimLodgingStay,
+    metadata: {
+      apiName: "arrangements",
+      displayName: "arrangements",
+      pluralDisplayName: "arrangements",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHospitalityArrangement,
+    metadata: {
+      apiName: "linkedStay",
+      displayName: "linkedStay",
+      pluralDisplayName: "linkedStay",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkHandoffResolvesToStay = defineLink({
@@ -261,13 +314,13 @@ export const linkHandoffResolvesToStay = defineLink({
   toMany: {
     object: objPilgrimLodgingStay,
     metadata: {
-      apiName: "handoff",
-      displayName: "handoff",
-      pluralDisplayName: "handoff",
+      apiName: "sourceHandoff",
+      displayName: "sourceHandoff",
+      pluralDisplayName: "sourceHandoff",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "handoffId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkFacilityPublishesPost = defineLink({
@@ -284,49 +337,114 @@ export const linkFacilityPublishesPost = defineLink({
   toMany: {
     object: objSocialPostRecord,
     metadata: {
-      apiName: "facility",
-      displayName: "facility",
-      pluralDisplayName: "facility",
+      apiName: "publishingFacility",
+      displayName: "publishingFacility",
+      pluralDisplayName: "publishingFacility",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "facilityId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkArrangementBelongsToStay = defineLink({
-  apiName: "arrangementBelongsToStay",
+export const linkArrangementReferencedByPost = defineLink({
+  apiName: "arrangementReferencedByPost",
   one: {
     object: objHospitalityArrangement,
     metadata: {
-      apiName: "stay",
-      displayName: "stay",
-      pluralDisplayName: "stay",
+      apiName: "referencingPosts",
+      displayName: "referencingPosts",
+      pluralDisplayName: "referencingPosts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPilgrimLodgingStay,
+    object: objSocialPostRecord,
     metadata: {
-      apiName: "arrangements",
-      displayName: "arrangements",
-      pluralDisplayName: "arrangements",
+      apiName: "referencedArrangement",
+      displayName: "referencedArrangement",
+      pluralDisplayName: "referencedArrangement",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "arrangementId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "shukuboPilgrimLodgingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "shukuboPilgrimLodgingGovernedRecords",
+      displayName: "shukuboPilgrimLodgingGovernedRecords",
+      pluralDisplayName: "shukuboPilgrimLodgingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShukuboFacility,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "shukuboPilgrimLodgingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "shukuboPilgrimLodgingDomainItems",
+      displayName: "shukuboPilgrimLodgingDomainItems",
+      pluralDisplayName: "shukuboPilgrimLodgingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShukuboFacility,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionActivateShukuboFacility = defineCreateObjectAction({
+  objectType: objShukuboFacility,
+  apiName: "activate-shukubo-facility",
+  displayName: "Activate Shukubo Facility",
+  description: "Activates a registered shukubo facility for pilgrim lodging operations.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    facilityName: reqStr(),
+    capacity: reqInt(),
+    activeStatus: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionRegisterPilgrimStay = defineCreateObjectAction({
   objectType: objPilgrimLodgingStay,
   apiName: "register-pilgrim-stay",
   displayName: "Register Pilgrim Stay",
-  description: "Registers a new pilgrim lodging stay record with check-in and check-out dates, assigning a room and marking occupancy.",
+  description: "Registers a new pilgrim lodging stay against an active facility.",
   status: "active",
   parameterConfiguration: {
-    stayId: reqStr(),
-    pilgrimName: reqStr(),
-    checkInDate: reqTs(),
-    checkOutDate: reqTs(),
+    entityId: reqStr(),
+    pilgrimAlias: reqStr(),
+    checkInTime: reqTs(),
+    checkOutTime: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -339,13 +457,13 @@ export const actionConfirmHospitalityArrangement = defineCreateObjectAction({
   objectType: objHospitalityArrangement,
   apiName: "confirm-hospitality-arrangement",
   displayName: "Confirm Hospitality Arrangement",
-  description: "Confirms a hospitality service arrangement for a pilgrim stay, validating capacity and scheduling constraints.",
+  description: "Confirms a hospitality arrangement for a pilgrim stay.",
   status: "active",
   parameterConfiguration: {
-    arrangementId: reqStr(),
-    serviceType: reqStr(),
-    scheduledTime: reqTs(),
-    isConfirmed: reqBool(),
+    entityId: reqStr(),
+    arrangementType: reqStr(),
+    confirmedAt: reqTs(),
+    costYen: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,32 +476,13 @@ export const actionReconcileSelfBookHandoff = defineCreateObjectAction({
   objectType: objSelfBookHandoff,
   apiName: "reconcile-self-book-handoff",
   displayName: "Reconcile Self-Book Handoff",
-  description: "Reconciles an external self-booking handoff against internal stay records, enforcing the zero-commission invariant.",
+  description: "Reconciles an external self-book handoff into the commons lodging record.",
   status: "active",
   parameterConfiguration: {
-    handoffId: reqStr(),
-    externalPlatform: reqStr(),
-    handoffTimestamp: reqTs(),
-    isReconciled: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateShukuboFacility = defineCreateObjectAction({
-  objectType: objShukuboFacility,
-  apiName: "activate-shukubo-facility",
-  displayName: "Activate Shukubo Facility",
-  description: "Sets a shukubo facility to active operational status after passing inspection, enabling stay registration.",
-  status: "active",
-  parameterConfiguration: {
-    facilityId: reqStr(),
-    facilityName: reqStr(),
-    totalCapacity: reqInt(),
-    isActive: reqBool(),
+    entityId: reqStr(),
+    externalSource: reqStr(),
+    handoffReceivedAt: reqTs(),
+    reconciledAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,13 +495,13 @@ export const actionPublishSocialPost = defineCreateObjectAction({
   objectType: objSocialPostRecord,
   apiName: "publish-social-post",
   displayName: "Publish Social Post",
-  description: "Transitions a social post record through the state machine to published status via the kotoba social state machine.",
+  description: "Publishes a governed social post record associated with a facility or arrangement.",
   status: "active",
   parameterConfiguration: {
-    postId: reqStr(),
+    entityId: reqStr(),
     postContent: reqStr(),
     publishedAt: reqTs(),
-    isPublished: reqBool(),
+    postActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
