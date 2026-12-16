@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shukubo-v1",
   "ontologyApiName": "cloudItonamiAppItonamiShukubo",
-  "ontologySha256": "95e6b9c8c2087c9a377a8a38f8d741a4cc4ea160bc45cef6da9d3f340f1c0d10",
-  "ontologyMetadataSha256": "90724238b2270e41bf96d6c17cb9c9d1d9ddb81ae47ad836cf23ebe0baef73d5",
-  "sdkTreeSha256": "2ca5d3f9b2247965218fc2f7405ffec36232dba6bd34f5172331090c8d0fb006",
-  "fileCount": 18,
+  "ontologySha256": "b1dc9a137d1a6d020e1c47885ec214c73174cba275ff9b8179d39c0d05feb825",
+  "ontologyMetadataSha256": "ae61e2d6fef310ac8791991b3b91d0845c04815ae1eb4415a1acf9830a584e73",
+  "sdkTreeSha256": "ea724d61fc4522ecc88dd235d3485eef9d86de3e4711ba3b149dee99c17c16d5",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "01809c9a32d06eb377283de639d025c34c94181cf43473f521b586267ab87cc8"
+      "sha256": "cfe519498df6ee838f3c9a028949dc62910200815cd7af5f3c6872cd23ec4c4b"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/activateShukuboFacility.ts",
-      "sha256": "c8f86226209cfe2f44f97aa1668027c37a6844044592745fa2364460470ff164"
+      "sha256": "f8d2964185a48bb79d3e8425fa58e6002aefa378681635cc047d0d9a352e5150"
     },
     {
       "path": "sdk/ontology/actions/confirmHospitalityArrangement.ts",
-      "sha256": "82957445437d183cf1993fdb43bffa3872a86bdd674ed7a9104321f03b809dde"
+      "sha256": "5225b8c23a32b0f44c0647a92d342550d940dd38f014db00a5f100ce08635398"
     },
     {
       "path": "sdk/ontology/actions/publishSocialPost.ts",
-      "sha256": "cac2815e1e0e2f5f661b7d8115c225d5f681286d9a1e9d02be5501afccd863b0"
+      "sha256": "01eca013d0e5db6f77ba4f18bc35ab0c2772f8294305c391eb3608dca3b11b32"
     },
     {
       "path": "sdk/ontology/actions/reconcileSelfBookHandoff.ts",
-      "sha256": "59d4bc04bb154018b0ba255a44c7edb0dd65902881c023eacf8f66f9629b179f"
+      "sha256": "b12ca0cbacd76873a5d20a240bd7e6a6d8eb5d113dbaea965f62fb86636155db"
     },
     {
       "path": "sdk/ontology/actions/registerPilgrimStay.ts",
-      "sha256": "8cc1c80df39e48990cf471b33c7ea6012239db3598bcd83fb53b1cb95613f0c2"
+      "sha256": "65cc7ac79f6fe2cc7aed3100f9984215e28584441bcec74b30b2c74d840e55b6"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "48901ec82d09da3606800c04e148649790a8220c8143d67a03ec729d142c6519"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "877929b34be2907b18ffef49524f5a7dc3953679e92b0440ceb4b8930c165dfc"
+      "sha256": "88dd8b61e81391e9b185296661103270a2eff72e65a0da72d080984ef95cb7b2"
     },
     {
       "path": "sdk/ontology/objects/HospitalityArrangement.ts",
-      "sha256": "6cff3278f9a959d8c4a23f58c2c5ba23ecb6e17fa97acabaddd3652d4d1be320"
+      "sha256": "24d581186d5bd203540dd3d2884791c3722e875fc83340da16ab439244114aff"
     },
     {
       "path": "sdk/ontology/objects/PilgrimLodgingStay.ts",
-      "sha256": "fb5c9cf69abf76787df438b406134ed087f8898109e110e149d9c5c82aedde76"
+      "sha256": "fcc74ba55886a5744aecfbab52443aa543a9cb77afd5a318a63dfd756be6c90a"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "8fa9191af208a19c6ebc0b244af2d2256cc01f394fa4da1820a5d1d548de80ba"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "ead561d67814dadb7794fe0c196c42d5f15d9ee4216eabdb204049b1b3fa4dbf"
     },
     {
       "path": "sdk/ontology/objects/SelfBookHandoff.ts",
-      "sha256": "f4d632730223a15df218e83d9bdd247a8949fb29a12f940d2746647d63a86016"
+      "sha256": "555bf79736ef68cef5b2b8df7847f5a14ababfa78b3e61d057b16de757125057"
     },
     {
       "path": "sdk/ontology/objects/ShukuboFacility.ts",
-      "sha256": "cb6a35d1514674f98fafa711a727940f5725eaa2816984171bae0be8f733bbbe"
+      "sha256": "dbb6fc49d89e4fdbafad9ae3d4a3bcae37b4a8d1b8b80f34ad1ba3b7351f1317"
     },
     {
       "path": "sdk/ontology/objects/SocialPostRecord.ts",
-      "sha256": "695eaf030c57f522e64a1b05ac859179d336bdc818914c4c5a750bdb3e05f462"
+      "sha256": "0d8117cb2824d6a6c38c5fc7ea9040344aa46c154e8fe9000cc4f0bc3166b380"
     },
     {
       "path": "sdk/ontology/queries.ts",

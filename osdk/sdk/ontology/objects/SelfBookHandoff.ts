@@ -17,15 +17,18 @@ import type {
 
 export namespace SelfBookHandoff {
   export type PropertyKeys =
-    | 'commissionRate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'externalPlatform'
+    | 'externalSource'
     | 'governanceStatus'
-    | 'handoffId'
-    | 'handoffTimestamp'
-    | 'isReconciled'
+    | 'handoffReceivedAt'
+    | 'ontologyVerificationState'
+    | 'reconciledAt'
+    | 'reconciliationComplete'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +40,9 @@ export namespace SelfBookHandoff {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionRate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionRate: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,15 +58,21 @@ export namespace SelfBookHandoff {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExternalPlatform'
+     *   display name: 'ExternalSource'
      */
-    readonly externalPlatform: $PropType['string'] | undefined;
+    readonly externalSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace SelfBookHandoff {
     /**
      *   property status: active
      *
-     *   display name: 'HandoffId'
+     *   display name: 'HandoffReceivedAt'
      */
-    readonly handoffId: $PropType['string'];
+    readonly handoffReceivedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandoffTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly handoffTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsReconciled'
+     *   display name: 'ReconciledAt'
      */
-    readonly isReconciled: $PropType['boolean'] | undefined;
+    readonly reconciledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReconciliationComplete'
+     */
+    readonly reconciliationComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface SelfBookHandoff extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SelfBookHandoff';
-  primaryKeyApiName: 'handoffId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SelfBookHandoff.ObjectSet;
     props: SelfBookHandoff.Props;
     linksType: SelfBookHandoff.Links;
     strictProps: SelfBookHandoff.StrictProps;
-    requiredProps: 'handoffId';
+    requiredProps: 'entityId';
     apiName: 'SelfBookHandoff';
-    description: 'An external self-booking handoff record where a pilgrim independently books through an external platform and hands off to the shukubo system.';
+    description: 'An external booking handoff record coordinating third-party reservations into the shukubo commons without commission.';
     displayName: 'Self-Book Handoff';
     icon: {
       type: 'blueprint';
@@ -139,24 +160,24 @@ export interface SelfBookHandoff extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       resolvedStays: $ObjectMetadata.Link<PilgrimLodgingStay, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'handoffId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionRate'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionRate: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,15 +193,21 @@ export interface SelfBookHandoff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExternalPlatform'
+       *   display name: 'ExternalSource'
        */
-      externalPlatform: $PropertyDef<'string', 'nullable', 'single'>;
+      externalSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface SelfBookHandoff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HandoffId'
+       *   display name: 'HandoffReceivedAt'
        */
-      handoffId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      handoffReceivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandoffTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      handoffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsReconciled'
+       *   display name: 'ReconciledAt'
        */
-      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      reconciledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReconciliationComplete'
+       */
+      reconciliationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface SelfBookHandoff extends $ObjectTypeDefinition {
     };
     rid: 'ri.SelfBookHandoff';
     status: 'ACTIVE';
-    titleProperty: 'handoffId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const SelfBookHandoff = {
   type: 'object',
   apiName: 'SelfBookHandoff',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'handoffId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SelfBookHandoff',

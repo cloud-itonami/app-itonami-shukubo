@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace confirmHospitalityArrangement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    arrangementId: {
-      displayName: 'ArrangementId';
+    arrangementActive: {
+      displayName: 'ArrangementActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    arrangementType: {
+      displayName: 'ArrangementType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    capacity: {
-      displayName: 'Capacity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    confirmedAt: {
+      displayName: 'ConfirmedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    costYen: {
+      displayName: 'CostYen';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +53,12 @@ export namespace confirmHospitalityArrangement {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,26 +71,14 @@ export namespace confirmHospitalityArrangement {
       nullable: false;
       type: 'string';
     };
-    isConfirmed: {
-      displayName: 'IsConfirmed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    scheduledTime: {
-      displayName: 'ScheduledTime';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    serviceType: {
-      displayName: 'ServiceType';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    stayId: {
-      displayName: 'StayId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace confirmHospitalityArrangement {
   };
 
   /**
-   * Confirms a hospitality service arrangement for a pilgrim stay, validating capacity and scheduling constraints.
+   * Confirms a hospitality arrangement for a pilgrim stay.
    */
   export interface Params {
-    readonly arrangementId: ActionParam.PrimitiveType<'string'>;
+    readonly arrangementActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly capacity?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly arrangementType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confirmedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly costYen: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConfirmed: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledTime: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly serviceType: ActionParam.PrimitiveType<'string'>;
-
-    readonly stayId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace confirmHospitalityArrangement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Confirms a hospitality service arrangement for a pilgrim stay, validating capacity and scheduling constraints.
+     * Confirms a hospitality arrangement for a pilgrim stay.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmHospitalityArrangement.Params,
@@ -132,29 +148,31 @@ export namespace confirmHospitalityArrangement {
 }
 
 /**
- * Confirms a hospitality service arrangement for a pilgrim stay, validating capacity and scheduling constraints.
+ * Confirms a hospitality arrangement for a pilgrim stay.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} arrangementId
- * @param {ActionParam.PrimitiveType<"integer">} [capacity]
+ * @param {ActionParam.PrimitiveType<"boolean">} [arrangementActive]
+ * @param {ActionParam.PrimitiveType<"string">} arrangementType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} confirmedAt
+ * @param {ActionParam.PrimitiveType<"double">} costYen
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isConfirmed
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledTime
- * @param {ActionParam.PrimitiveType<"string">} serviceType
- * @param {ActionParam.PrimitiveType<"string">} [stayId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface confirmHospitalityArrangement extends ActionDefinition<confirmHospitalityArrangement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmHospitalityArrangement';
-    description: 'Confirms a hospitality service arrangement for a pilgrim stay, validating capacity and scheduling constraints.';
+    description: 'Confirms a hospitality arrangement for a pilgrim stay.';
     displayName: 'Confirm Hospitality Arrangement';
     modifiedEntities: {
       HospitalityArrangement: {

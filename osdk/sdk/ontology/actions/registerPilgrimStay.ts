@@ -11,20 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPilgrimStay {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    arrangementId: {
-      displayName: 'ArrangementId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    checkInDate: {
-      displayName: 'CheckInDate';
+    checkInTime: {
+      displayName: 'CheckInTime';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    checkOutDate: {
-      displayName: 'CheckOutDate';
+    checkOutTime: {
+      displayName: 'CheckOutTime';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -41,16 +41,16 @@ export namespace registerPilgrimStay {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    facilityId: {
-      displayName: 'FacilityId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     governanceStatus: {
@@ -59,34 +59,34 @@ export namespace registerPilgrimStay {
       nullable: false;
       type: 'string';
     };
-    handoffId: {
-      displayName: 'HandoffId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isOccupied: {
-      displayName: 'IsOccupied';
+    lodgingActive: {
+      displayName: 'LodgingActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    pilgrimName: {
-      displayName: 'PilgrimName';
+    nightsBooked: {
+      displayName: 'NightsBooked';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'integer';
     };
-    roomNumber: {
-      displayName: 'RoomNumber';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    stayId: {
-      displayName: 'StayId';
+    pilgrimAlias: {
+      displayName: 'PilgrimAlias';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -104,34 +104,34 @@ export namespace registerPilgrimStay {
   };
 
   /**
-   * Registers a new pilgrim lodging stay record with check-in and check-out dates, assigning a room and marking occupancy.
+   * Registers a new pilgrim lodging stay against an active facility.
    */
   export interface Params {
-    readonly arrangementId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkInDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly checkInTime: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly checkOutDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly checkOutTime: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly handoffId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lodgingActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isOccupied?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly nightsBooked?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly pilgrimName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly roomNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly pilgrimAlias: ActionParam.PrimitiveType<'string'>;
 
-    readonly stayId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,7 +141,7 @@ export namespace registerPilgrimStay {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new pilgrim lodging stay record with check-in and check-out dates, assigning a room and marking occupancy.
+     * Registers a new pilgrim lodging stay against an active facility.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPilgrimStay.Params,
@@ -156,32 +156,32 @@ export namespace registerPilgrimStay {
 }
 
 /**
- * Registers a new pilgrim lodging stay record with check-in and check-out dates, assigning a room and marking occupancy.
+ * Registers a new pilgrim lodging stay against an active facility.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [arrangementId]
- * @param {ActionParam.PrimitiveType<"timestamp">} checkInDate
- * @param {ActionParam.PrimitiveType<"timestamp">} checkOutDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} checkInTime
+ * @param {ActionParam.PrimitiveType<"timestamp">} checkOutTime
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [facilityId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [handoffId]
- * @param {ActionParam.PrimitiveType<"boolean">} [isOccupied]
- * @param {ActionParam.PrimitiveType<"string">} pilgrimName
- * @param {ActionParam.PrimitiveType<"string">} [roomNumber]
- * @param {ActionParam.PrimitiveType<"string">} stayId
+ * @param {ActionParam.PrimitiveType<"boolean">} [lodgingActive]
+ * @param {ActionParam.PrimitiveType<"integer">} [nightsBooked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pilgrimAlias
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPilgrimStay extends ActionDefinition<registerPilgrimStay.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPilgrimStay';
-    description: 'Registers a new pilgrim lodging stay record with check-in and check-out dates, assigning a room and marking occupancy.';
+    description: 'Registers a new pilgrim lodging stay against an active facility.';
     displayName: 'Register Pilgrim Stay';
     modifiedEntities: {
       PilgrimLodgingStay: {

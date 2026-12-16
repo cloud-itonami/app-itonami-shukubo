@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PilgrimLodgingStay } from './PilgrimLodgingStay.js';
 import type { SocialPostRecord } from './SocialPostRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +20,47 @@ import type {
 
 export namespace ShukuboFacility {
   export type PropertyKeys =
+    | 'activeStatus'
+    | 'canonicalTargetId'
+    | 'capacity'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'facilityId'
     | 'facilityName'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspectionDate'
-    | 'totalCapacity'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly posts: SocialPostRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly stays: PilgrimLodgingStay.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveStatus'
+     */
+    readonly activeStatus: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Capacity'
+     */
+    readonly capacity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +76,15 @@ export namespace ShukuboFacility {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FacilityId'
+     *   display name: 'ExecutionMode'
      */
-    readonly facilityId: $PropType['string'];
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +100,21 @@ export namespace ShukuboFacility {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'RegisteredAt'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCapacity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalCapacity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +148,16 @@ export interface ShukuboFacility extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShukuboFacility';
-  primaryKeyApiName: 'facilityId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShukuboFacility.ObjectSet;
     props: ShukuboFacility.Props;
     linksType: ShukuboFacility.Links;
     strictProps: ShukuboFacility.StrictProps;
-    requiredProps: 'facilityId';
+    requiredProps: 'entityId';
     apiName: 'ShukuboFacility';
-    description: 'A physical shukubo (pilgrim-lodging) facility within the Itonami public-operations plane, with capacity and operational status.';
+    description: 'A registered temple lodging facility that offers pilgrim accommodation under the Itonami hospitality commons.';
     displayName: 'Shukubo Facility';
     icon: {
       type: 'blueprint';
@@ -141,19 +166,39 @@ export interface ShukuboFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       posts: $ObjectMetadata.Link<SocialPostRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       stays: $ObjectMetadata.Link<PilgrimLodgingStay, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'facilityId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveStatus'
+       */
+      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Capacity'
+       */
+      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,15 +214,15 @@ export interface ShukuboFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FacilityId'
+       *   display name: 'ExecutionMode'
        */
-      facilityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +238,21 @@ export interface ShukuboFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'RegisteredAt'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCapacity'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +268,7 @@ export interface ShukuboFacility extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShukuboFacility';
     status: 'ACTIVE';
-    titleProperty: 'facilityId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +278,7 @@ export const ShukuboFacility = {
   type: 'object',
   apiName: 'ShukuboFacility',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'facilityId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShukuboFacility',

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PilgrimLodgingStay } from './PilgrimLodgingStay.js';
+import type { SocialPostRecord } from './SocialPostRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,57 @@ import type {
 
 export namespace HospitalityArrangement {
   export type PropertyKeys =
-    | 'arrangementId'
-    | 'capacity'
+    | 'arrangementActive'
+    | 'arrangementType'
+    | 'canonicalTargetId'
+    | 'confirmedAt'
+    | 'costYen'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConfirmed'
-    | 'scheduledTime'
-    | 'serviceType'
-    | 'stayId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly stay: PilgrimLodgingStay.ObjectSet;
+    readonly linkedStay: $SingleLinkAccessor<PilgrimLodgingStay>;
+    readonly referencingPosts: SocialPostRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArrangementId'
+     *   display name: 'ArrangementActive'
      */
-    readonly arrangementId: $PropType['string'];
+    readonly arrangementActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Capacity'
+     *   display name: 'ArrangementType'
      */
-    readonly capacity: $PropType['integer'] | undefined;
+    readonly arrangementType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfirmedAt'
+     */
+    readonly confirmedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CostYen'
+     */
+    readonly costYen: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +84,12 @@ export namespace HospitalityArrangement {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +102,15 @@ export namespace HospitalityArrangement {
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledTime'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledTime: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ServiceType'
-     */
-    readonly serviceType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StayId'
-     */
-    readonly stayId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface HospitalityArrangement extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HospitalityArrangement';
-  primaryKeyApiName: 'arrangementId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HospitalityArrangement.ObjectSet;
     props: HospitalityArrangement.Props;
     linksType: HospitalityArrangement.Links;
     strictProps: HospitalityArrangement.StrictProps;
-    requiredProps: 'arrangementId';
+    requiredProps: 'entityId';
     apiName: 'HospitalityArrangement';
-    description: 'A hospitality service arrangement such as meal service, sutra chanting session, or guided temple visit linked to a stay.';
+    description: 'A confirmed hospitality arrangement linking a pilgrim stay to facility resources and services.';
     displayName: 'Hospitality Arrangement';
     icon: {
       type: 'blueprint';
@@ -146,30 +162,49 @@ export interface HospitalityArrangement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      stay: $ObjectMetadata.Link<PilgrimLodgingStay, true>;
+      linkedStay: $ObjectMetadata.Link<PilgrimLodgingStay, false>;
+      referencingPosts: $ObjectMetadata.Link<SocialPostRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'arrangementId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArrangementId'
+       *   display name: 'ArrangementActive'
        */
-      arrangementId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      arrangementActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Capacity'
+       *   display name: 'ArrangementType'
        */
-      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      arrangementType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfirmedAt'
+       */
+      confirmedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CostYen'
+       */
+      costYen: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +220,12 @@ export interface HospitalityArrangement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +238,15 @@ export interface HospitalityArrangement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledTime'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ServiceType'
-       */
-      serviceType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StayId'
-       */
-      stayId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +262,7 @@ export interface HospitalityArrangement extends $ObjectTypeDefinition {
     };
     rid: 'ri.HospitalityArrangement';
     status: 'ACTIVE';
-    titleProperty: 'arrangementId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const HospitalityArrangement = {
   type: 'object',
   apiName: 'HospitalityArrangement',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'arrangementId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HospitalityArrangement',
